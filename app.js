@@ -207,23 +207,51 @@ const ejsMate = require("ejs-mate");
 //const MONGO_URL = "mongodb://127.0.0.1:27017/majorproject";
 //const MONGO_URL = process.env.MONGO_URL;
 //const MONGO_URL = process.env.ATLASDB_URL;
+// const MONGO_URL =
+//   process.env.MONGO_URL ||
+//   process.env.DATABASE_URL ||
+//   "mongodb://127.0.0.1:27017/majorproject";
 const MONGO_URL =
   process.env.MONGO_URL ||
-  process.env.DATABASE_URL ||
-  "mongodb://127.0.0.1:27017/majorproject";
+  process.env.DATABASE_URL;
 // CONNECT DATABASE
 
-async function main() {
-    await mongoose.connect(MONGO_URL);
-}
+// async function main() {
+//     await mongoose.connect(MONGO_URL);
+// }
 
-main()
-    .then(() => {
-        console.log("Connected to DB");
-    })
-    .catch((err) => {
-        console.log(err);
-    });
+// main()
+//     .then(() => {
+//         console.log("Connected to DB");
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
+if (MONGO_URL) {
+
+    async function main() {
+
+        await mongoose.connect(MONGO_URL);
+
+    }
+
+    main()
+        .then(() => {
+
+            console.log("Connected to DB");
+
+        })
+        .catch((err) => {
+
+            console.log(err);
+
+        });
+
+} else {
+
+    console.log("No MongoDB URL found");
+
+}
 
 // VIEW ENGINE
 
@@ -530,8 +558,15 @@ app.delete("/listings/:id", async (req, res) => {
 });
 // SERVER
 
-app.listen(8080, () => {
+// app.listen(8080, () => {
 
-    console.log("Server is listening on port 8080");
+//     console.log("Server is listening on port 8080");
+
+// });
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, () => {
+
+    console.log(`Server is listening on port ${PORT}`);
 
 });
